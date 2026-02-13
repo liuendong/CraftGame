@@ -5,37 +5,167 @@
  * For more details take a look at the Java Quickstart chapter in the Gradle
  * User Manual available at https://docs.gradle.org/6.0/userguide/tutorial_java_projects.html
  */
-
 plugins {
     // Apply the java plugin to add support for Java
     id 'java'
 
     // Apply the application plugin to add support for building a CLI application.
     id 'application'
+
+	// id 'org.lwjgl.plugin' version '0.0.34'
+	id 'com.google.osdetector' version '1.7.1'
+    // id 'org.graalvm.buildtools.native' version '0.9.12'
+
+}
+
+application {
+    // Define the main class for the application.
+    mainClassName = 'xueli.mcremake.client.CraftGameMain'
+    
+    // For building Swing application
+    // mainClassName = 'xueli.clock.ClockFrame'
+    // applicationDefaultJvmArgs = [
+    //	'-agentlib:native-image-agent=config-merge-dir=build/agent-info/'
+    // ]
+
+}
+
+compileJava {
+    options.release = 17
+    options.encoding = "UTF-8"
 }
 
 repositories {
     // Use jcenter for resolving dependencies.
     // You can declare any Maven/Ivy/file repository here.
-    jcenter()
+
+    maven { url "https://maven.aliyun.com/repository/central" }
+    maven { url "https://maven.aliyun.com/repository/jcenter" }
+
+    mavenCentral()
+
+    maven { url "https://oss.sonatype.org/content/repositories/snapshots/" }
+    maven { url "https://oss.sonatype.org/content/repositories/releases/" }
+    
+}
+
+ext {
+    currentPlatform = getCurrentPlatform()
+    lwjgl_version = '3.3.1'
+    nativeImageDirName = "native-image-$currentPlatform"
 }
 
 dependencies {
-	compile fileTree(dir:'libs/lwjgl',include:['*.jar'])
+	testImplementation 'org.junit.jupiter:junit-jupiter-api:5.7.0'
+	testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.7.0'
+
+    implementation 'com.google.code.gson:gson:2.8.6'
+    
+    implementation 'org.fusesource.jansi:jansi:2.3.4'
 	
-    // This dependency is used by the application.
-    implementation 'com.google.guava:guava:28.0-jre'
-    implementation 'com.google.code.gson:gson:2.6.2'
+	implementation group: 'org.lwjgl', name: 'lwjgl', version: lwjgl_version, changing: true
+    implementation group: 'org.lwjgl', name: 'lwjgl', version: lwjgl_version, changing: true, classifier: 'natives-windows'
+    implementation group: 'org.lwjgl', name: 'lwjgl', version: lwjgl_version, changing: true, classifier: 'natives-linux'
+    implementation group: 'org.lwjgl', name: 'lwjgl', version: lwjgl_version, changing: true, classifier: 'natives-macos'
 
-    // Use JUnit test framework
-    testImplementation 'junit:junit:4.12'
+    implementation group: 'org.lwjgl', name: 'lwjgl-glfw', version: lwjgl_version, changing: true
+    implementation group: 'org.lwjgl', name: 'lwjgl-glfw', version: lwjgl_version, changing: true, classifier: 'natives-windows'
+    implementation group: 'org.lwjgl', name: 'lwjgl-glfw', version: lwjgl_version, changing: true, classifier: 'natives-linux'
+    implementation group: 'org.lwjgl', name: 'lwjgl-glfw', version: lwjgl_version, changing: true, classifier: 'natives-macos'
+
+    implementation group: 'org.lwjgl', name: 'lwjgl-opengl', version: lwjgl_version, changing: true
+    implementation group: 'org.lwjgl', name: 'lwjgl-opengl', version: lwjgl_version, changing: true, classifier: 'natives-windows'
+    implementation group: 'org.lwjgl', name: 'lwjgl-opengl', version: lwjgl_version, changing: true, classifier: 'natives-linux'
+    implementation group: 'org.lwjgl', name: 'lwjgl-opengl', version: lwjgl_version, changing: true, classifier: 'natives-macos'
+
+    implementation group: 'org.lwjgl', name: 'lwjgl-openal', version: lwjgl_version, changing: true
+    implementation group: 'org.lwjgl', name: 'lwjgl-openal', version: lwjgl_version, changing: true, classifier: 'natives-windows'
+    implementation group: 'org.lwjgl', name: 'lwjgl-openal', version: lwjgl_version, changing: true, classifier: 'natives-macos'
+    implementation group: 'org.lwjgl', name: 'lwjgl-openal', version: lwjgl_version, changing: true, classifier: 'natives-linux'
+
+    implementation group: 'org.lwjgl', name: 'lwjgl-nanovg', version: lwjgl_version, changing: true
+    implementation group: 'org.lwjgl', name: 'lwjgl-nanovg', version: lwjgl_version, changing: true, classifier: 'natives-windows'
+    implementation group: 'org.lwjgl', name: 'lwjgl-nanovg', version: lwjgl_version, changing: true, classifier: 'natives-linux'
+    implementation group: 'org.lwjgl', name: 'lwjgl-nanovg', version: lwjgl_version, changing: true, classifier: 'natives-macos'
+	
+    // implementation group: 'org.lwjgl', name: 'lwjgl-stb', version: lwjgl_version, changing: true
+    // implementation group: 'org.lwjgl', name: 'lwjgl-stb', version: lwjgl_version, changing: true, classifier: 'natives-windows'
+    // implementation group: 'org.lwjgl', name: 'lwjgl-stb', version: lwjgl_version, changing: true, classifier: 'natives-linux'
+    // implementation group: 'org.lwjgl', name: 'lwjgl-stb', version: lwjgl_version, changing: true, classifier: 'natives-macos'
+
+    implementation group: 'org.iq80.leveldb', name: 'leveldb', version: '0.12'
+    implementation group: 'org.iq80.snappy', name: 'snappy', version: '0.4'
+    implementation 'com.flowpowered:flow-nbt:1.0.0'
+
+    implementation 'io.netty:netty-all:4.1.82.Final'
+    
+    implementation 'com.formdev:flatlaf:1.5'
+    // implementation group: 'com.github.oshi', name: 'oshi-core', version: '6.4.0'
+    
+    // implementation 'org.jsoup:jsoup:1.16.1'
+
+//	implementation group: 'net.java.dev.jna', name: 'jna', version: '5.13.0'
+//	implementation group: 'net.java.dev.jna', name: 'jna-platform', version: '5.13.0'
+	
+
 }
 
-application {
-    // Define the main class for the application.
-    apply plugin: 'application'
-    mainClassName = 'xueLi.craftGame.Main'
-    applicationDefaultJvmArgs = [
-        '-Djava.library.path="libs/lwjgl/natives"']
+jar {
+	manifest {
+        attributes 'Implementation-Title': 'CraftGame',
+                'Implementation-Version': "WorldAlpha-${releaseTime()}"
+    }
 
 }
+
+// graalvmNative {
+//      binaries.all {
+//         resources.autodetect()
+//      	buildArgs.add('--initialize-at-build-time=org.slf4j.LoggerFactory')
+     	// buildArgs.add('--initialize-at-run-time=org.lwjgl')
+     	// buildArgs.add('--initialize-at-build-time=sun.awt.Toolkit')
+     	// buildArgs.add('--initialize-at-build-time=java.awt.Toolkit')
+     	
+     	// buildArgs.add('--no-fallback')
+     	// buildArgs.add('--allow-incomplete-classpath')
+     	// buildArgs.add('-H:+AddAllCharsets')
+     	// buildArgs.add('-H:+ReportExceptionStackTraces')
+     	// buildArgs.add('-H:ConfigurationFileDirectories=build/agent-info')
+     	
+     	// buildArgs.add('--native-image-info')
+     	// buildArgs.add('--verbose')
+     	
+//      }
+//      toolchainDetection = false
+// }
+ 
+// === Functions and Tasks ===
+
+def releaseTime() {
+  return new Date().format("yyyyMMdd", TimeZone.getTimeZone("GMT+08:00"))
+}
+
+def getCurrentPlatform() {
+    def os = osdetector.os
+    def lwjglOS = os == 'linux' ? 'linux' :
+                  os == 'osx' ? 'macos' :
+                  os == 'windows' ? 'windows' :
+                  'unknown'
+    if (lwjglOS == 'unknown')
+        throw new GradleException('Unsupported OS: ' + os)
+
+    def arch = osdetector.arch
+    //consider 64-bit architectures only
+    def lwjglArch = arch == 'x86_64' ? '' :
+                    arch == 'aarch_64' ? 'arm64' :
+                    'unknown'
+    if (lwjglArch == 'unknown')
+        throw new GradleException('Unsupported Architecture: ' + arch)
+
+    return (lwjglArch == '' ? lwjglOS : (lwjglOS + '-' + lwjglArch))
+}
+
+test {
+	useJUnitPlatform()
+}
+

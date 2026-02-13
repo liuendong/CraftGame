@@ -1,28 +1,47 @@
-# CraftGame
-a minecraft-like game programmed in Java with LWJGL 2.
-The game is in beta now. So if you have some suggestion, just leave in the comment.
-****
+![Splash](./splash/splash.png)
 
-#### How to build and run
+This is a fork of LovelyZeeiam/CraftGame, however, (s)he'd deleted it before I detached this fork with its maintenance changed temporarily :-(. And this fork is detached now, but can be attached to LovelyZeeiam's upstream again if (s)he wants(and I'll undo the maintenance change).
 
-* Windows
+# Minecraft-Classic-Remake
 
-To build, just type
-> gradlew.bat build
+The goal is to make a "Minecraft PE 0.10.5 Remake" programmed in Java 17 with LWJGL 3. Currently, the game is being refactored and cannot be played. But when the game is done, there will be a skeleton summary of this project.
 
-then
+## Current Job
+
+* Implement the terrain generation of Minecraft PE 0.1.0.
+
+## The goal
+
+- [ ] All blocks that are in Minecraft PE 0.10.5
+- [ ] Implement a simple world using terrain generation including default world and simple biomes like Minecraft.
+- [ ] Implement Survival Mode as default.
+- [ ] Day-night Circle.
+- [ ] Animals and monsters.
+
+## How to Test the Game
+
+First install Java 17, and...
+
+#### Windows
+
 > gradlew.bat run
 
-There you go!
 
-* Linux && MacOS
+#### Linux && MacOS
 
-Pretty easy too! Just type
+I have no computer running MacOS, but I got a dual system, Windows and Ubuntu.
+I'm convinced that it is able to run by typing the following 3 commands.
+
+> chmod +x gradlew
+> 
 > ./gradlew build
-
-and then
+> 
 > ./gradlew run
 
-There you go!
+#### GraalVM Native Image
+
+The programmer has tried build native image for the game but it failed.
 
 # Have fun!
+
+

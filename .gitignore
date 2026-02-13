@@ -3,3 +3,22 @@
 
 # Ignore Gradle build output directory
 build
+
+bin
+
+# Ignore working directory and debug output
+output
+log
+
+.idea
+
+.vscode
+.VSCodeCounter
+
+.settings
+.classpath
+.project
+
+# Ignore my temporary directory and game working directory
+.craftgame
+EasingsAnim
